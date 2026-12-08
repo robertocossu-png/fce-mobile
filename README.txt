@@ -1,0 +1,12 @@
+FCE Mobile v1.0 — read-only progressive web app
+
+Desktop v0.9 is not changed. No collection data is included in this package.
+Deploy all files in this folder together to a static HTTPS website (for example a private or public static hosting service). The application code can be public; do not upload your personal JSON to the web host. No server-side processing is needed. A file:// URL or ordinary HTTP LAN address is not sufficient for reliable iPhone PWA offline installation.
+
+On iPhone: open the HTTPS URL in Safari, use Share > Add to Home Screen (open as web app if offered). Open the installed icon, tap Open / Update and choose your existing .fce.json from Files (iCloud Drive, Google Drive, or On My iPhone). Import inside the installed app so its own local storage contains the project. Open once online to cache the app; then test in airplane mode. On Android use Chrome's Install/Add to Home Screen option.
+
+To update: save your desktop project, make its JSON available in Files, and choose it via Open / Update again. This replaces only the mobile copy; the source JSON is never written. Keep the desktop original; iOS can reclaim local website storage and you may need to import again. No automatic cloud sync. No internet is required to read a successfully cached application and locally stored project.
+
+Tap a contour to inspect its fields; smallest enclosing contour wins. Pinch to zoom and drag to pan. Swipe horizontally at normal zoom or use the arrows/thumbnails to change photographs. Search combines optional fields, including inherited information; match arrows navigate individual hits. Reset zoom returns to fit.
+
+Validation: JavaScript syntax checked. Actual project schema inspected. Browser testing on localhost blocked by environment administrator; physical iPhone and Android testing not yet performed.
