@@ -1,4 +1,4 @@
-FCE Mobile v1.0 — read-only progressive web app
+FCE Mobile v1.2 — read-only progressive web app
 
 Desktop v0.9 is not changed. No collection data is included in this package.
 Deploy all files in this folder together to a static HTTPS website (for example a private or public static hosting service). The application code can be public; do not upload your personal JSON to the web host. No server-side processing is needed. A file:// URL or ordinary HTTP LAN address is not sufficient for reliable iPhone PWA offline installation.
@@ -10,3 +10,5 @@ To update: save your desktop project, make its JSON available in Files, and choo
 Tap a contour to inspect its fields; smallest enclosing contour wins. Pinch to zoom and drag to pan. Swipe horizontally at normal zoom or use the arrows/thumbnails to change photographs. Search combines optional fields, including inherited information; match arrows navigate individual hits. Reset zoom returns to fit.
 
 Validation: JavaScript syntax checked. Actual project schema inspected. Browser testing on localhost blocked by environment administrator; physical iPhone and Android testing not yet performed.
+
+Version 1.2: tap opens a modal specimen detail window; Specimens lists all annotations for the current photo. A status message reports hit/miss.
