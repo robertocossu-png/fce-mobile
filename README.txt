@@ -1,10 +1,10 @@
-FCE v1.5 — AI identification round trip
+FCE v1.6 — AI identification round trip
 
 Select AI identification, tap areas across photos, finish selection. Add photos or video frames per specimen. Save evidence sheet or individual images. Copy prompt, open ChatGPT, paste and attach saved images. Sessions are temporary and do not modify collection.
 
-FCE Mobile v1.5 — read-only progressive web app
+FCE Mobile v1.6 — read-only progressive web app
 
-Desktop v0.11 supports importing AI identifications. No collection data is included in this package.
+Desktop v0.12 supports importing AI identifications. No collection data is included in this package.
 Deploy all files in this folder together to a static HTTPS website (for example a private or public static hosting service). The application code can be public; do not upload your personal JSON to the web host. No server-side processing is needed. A file:// URL or ordinary HTTP LAN address is not sufficient for reliable iPhone PWA offline installation.
 
 On iPhone: open the HTTPS URL in Safari, use Share > Add to Home Screen (open as web app if offered). Open the installed icon, tap Open / Update and choose your existing .fce.json from Files (iCloud Drive, Google Drive, or On My iPhone). Import inside the installed app so its own local storage contains the project. Open once online to cache the app; then test in airplane mode. On Android use Chrome's Install/Add to Home Screen option.
@@ -20,3 +20,5 @@ Version 1.2: tap opens a modal specimen detail window; Specimens lists all annot
 Version 1.3: Fullscreen expands the photograph into the available viewport, hiding normal controls. Use the compact photo controls or swipe, pinch and tap as usual. Exit restores normal layout. Browser chrome may remain in a browser tab; install as a home-screen web app for standalone display.
 
 New in v1.4: geological age from effective Epoch or Period, calculated offline using ICS chart 2026/06.
+
+Mobile v1.6: Select by rectangle, drag around one specimen, Finish boxes, then add close-ups and export evidence. Select existing annotation remains available. Rectangle mode reserves one-finger drag for drawing; exit selection to zoom or pan. Only fully enclosing annotations supply inherited metadata.
