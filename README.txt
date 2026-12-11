@@ -1,6 +1,10 @@
-FCE Mobile v1.4 — read-only progressive web app
+FCE v1.5 — AI identification round trip
 
-Desktop v0.9 is not changed. No collection data is included in this package.
+Select AI identification, tap areas across photos, finish selection. Add photos or video frames per specimen. Save evidence sheet or individual images. Copy prompt, open ChatGPT, paste and attach saved images. Sessions are temporary and do not modify collection.
+
+FCE Mobile v1.5 — read-only progressive web app
+
+Desktop v0.11 supports importing AI identifications. No collection data is included in this package.
 Deploy all files in this folder together to a static HTTPS website (for example a private or public static hosting service). The application code can be public; do not upload your personal JSON to the web host. No server-side processing is needed. A file:// URL or ordinary HTTP LAN address is not sufficient for reliable iPhone PWA offline installation.
 
 On iPhone: open the HTTPS URL in Safari, use Share > Add to Home Screen (open as web app if offered). Open the installed icon, tap Open / Update and choose your existing .fce.json from Files (iCloud Drive, Google Drive, or On My iPhone). Import inside the installed app so its own local storage contains the project. Open once online to cache the app; then test in airplane mode. On Android use Chrome's Install/Add to Home Screen option.
