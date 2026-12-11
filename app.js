@@ -23,7 +23,57 @@ function choose(i){$('tapFeedback').textContent=`${photos[i]?.areas.length??0} a
 function fit(){if(!img.naturalWidth||!stage.clientWidth||!stage.clientHeight)return;const oldW=baseW,oldH=baseH;const s=Math.min(stage.clientWidth/img.naturalWidth,stage.clientHeight/img.naturalHeight);baseW=img.naturalWidth*s;baseH=img.naturalHeight*s;if(oldW&&oldH){panX*=baseW/oldW;panY*=baseH/oldH}scene.style.width=baseW+'px';scene.style.height=baseH+'px';transform()}
 function transform(){const w=baseW*zoom,h=baseH*zoom;panX=Math.max(-Math.max(0,(w-stage.clientWidth)/2),Math.min(Math.max(0,(w-stage.clientWidth)/2),panX));panY=Math.max(-Math.max(0,(h-stage.clientHeight)/2),Math.min(Math.max(0,(h-stage.clientHeight)/2),panY));scene.style.transform=`translate(${(stage.clientWidth-w)/2+panX}px,${(stage.clientHeight-h)/2+panY}px) scale(${zoom})`}
 function render(){svg.replaceChildren();const p=photos[current];if(!p)return;p.areas.map((a,i)=>({a,i})).sort((x,y)=>polygonArea(y.a.points)-polygonArea(x.a.points)).forEach(({a,i})=>{const el=document.createElementNS(NS,'polygon');el.setAttribute('points',a.points.map(q=>q.join(',')).join(' '));el.dataset.index=i;if(query)el.classList.add(matches[current]?.includes(i)?'match':'other');else if(!visible)el.classList.add('hidden');if(i===selected)el.classList.add('selected');svg.append(el)})}
-function showInfo(){const root=$('info');root.replaceChildren();const a=photos[current]?.areas[selected],d=effective[current]?.[selected];if(!a){root.textContent='Tap a fossil to display its information. Pinch to zoom; swipe to browse.';return}const h=document.createElement('h2');h.textContent=d.specimen||'Specimen information';root.append(h);for(const [k,label] of fields){if(!d[k])continue;const p=document.createElement('p');const b=document.createElement('strong');b.textContent=label+': ';p.append(b,document.createTextNode(d[k]));if(!(k==='text'?a.text:a.details?.[k])?.trim()){const s=document.createElement('small');s.textContent=' (inherited)';p.append(s)}root.append(p)}if(root.children.length===1){const p=document.createElement('p');p.textContent='No information entered.';root.append(p)}}
+// Numerical boundary ages (Ma), ICS International Chronostratigraphic Chart v2026/06.
+// https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf
+const geologicalAges = Object.create(null);
+function ageUnit(name,young,old){geologicalAges[name.toLowerCase()]=[young,old]}
+function ageSequence(names,bounds){names.split('|').forEach((n,i)=>ageUnit(n,bounds[i],bounds[i+1]))}
+function ageSeries(name,parts,bounds){parts.split('|').forEach((n,i)=>{ageUnit(n+' '+name,bounds[i],bounds[i+1]);if(n==='Late')ageUnit('Upper '+name,bounds[i],bounds[i+1]);if(n==='Early')ageUnit('Lower '+name,bounds[i],bounds[i+1])})}
+ageSequence('Holocene|Pleistocene|Pliocene|Miocene|Oligocene|Eocene|Paleocene|Cretaceous|Jurassic|Triassic|Permian|Carboniferous|Devonian|Silurian|Ordovician|Cambrian',[0,.0117,2.58,5.333,23.04,33.9,56,66,143.1,201.4,251.902,298.9,358.86,419.62,443.1,486.85,538.8]);
+ageSequence('Meghalayan|Northgrippian|Greenlandian|Upper Pleistocene|Chibanian|Calabrian|Gelasian|Piacenzian|Zanclean|Messinian|Tortonian|Serravallian|Langhian|Burdigalian|Aquitanian|Chattian|Rupelian|Priabonian|Bartonian|Lutetian|Ypresian|Thanetian|Selandian|Danian',[0,.0042,.0082,.0117,.129,.774,1.8,2.58,3.6,5.333,7.246,11.63,13.82,15.98,20.45,23.04,27.3,33.9,37.71,41.03,48.07,56,59.24,61.66,66]);
+ageSequence('Maastrichtian|Campanian|Santonian|Coniacian|Turonian|Cenomanian|Albian|Aptian|Barremian|Hauterivian|Valanginian|Berriasian',[66,72.2,83.6,85.7,89.8,93.9,100.5,113.2,121.4,125.77,132.6,137.05,143.1]);
+ageSequence('Tithonian|Kimmeridgian|Oxfordian|Callovian|Bathonian|Bajocian|Aalenian|Toarcian|Pliensbachian|Sinemurian|Hettangian',[143.1,149.2,154.8,161.5,165.3,168.2,170.9,174.7,184.2,192.9,199.5,201.4]);
+ageSequence('Rhaetian|Norian|Carnian|Ladinian|Anisian|Olenekian|Induan',[201.4,205.7,227.3,237,241.464,247,250.8,251.902]);
+ageSequence('Changhsingian|Wuchiapingian|Capitanian|Wordian|Roadian|Kungurian|Artinskian|Sakmarian|Asselian',[251.902,254.14,259.857,264.28,266.9,274.4,283.3,290.1,293.52,298.9]);
+ageSequence('Gzhelian|Kasimovian|Moscovian|Bashkirian|Serpukhovian|Visean|Tournaisian',[298.9,303.7,307,315.2,323.4,330.3,346.7,358.86]);
+ageSequence('Famennian|Frasnian|Givetian|Eifelian|Emsian|Pragian|Lochkovian',[358.86,372.15,382.31,387.95,393.47,410.62,413.02,419.62]);
+ageSequence('Pridoli|Ludfordian|Gorstian|Homerian|Sheinwoodian|Telychian|Aeronian|Rhuddanian',[419.62,422.7,425,426.7,430.6,432.9,438.6,440.5,443.1]);
+ageSequence('Hirnantian|Katian|Sandbian|Darriwilian|Dapingian|Floian|Tremadocian',[443.1,445.2,452.8,458.2,469.4,471.3,477.1,486.85]);
+ageSequence('Cambrian Stage 10|Jiangshanian|Paibian|Guzhangian|Drumian|Wuliuan|Cambrian Stage 4|Cambrian Stage 3|Cambrian Stage 2|Fortunian',[486.85,491,494.2,497,500.5,504.5,506.5,514.5,521,529,538.8]);
+ageSequence('Quaternary|Neogene|Paleogene',[0,2.58,23.04,66]);
+ageSequence('Cenozoic|Mesozoic|Paleozoic',[0,66,251.902,538.8]);
+ageSequence('Phanerozoic|Proterozoic|Archean|Hadean',[0,538.8,2500,4031,4567]);
+ageSequence('Ediacaran|Cryogenian|Tonian|Stenian|Ectasian|Calymmian|Statherian|Orosirian|Rhyacian|Siderian',[538.8,635,720,1000,1200,1400,1600,1800,2050,2300,2500]);
+ageSequence('Neoproterozoic|Mesoproterozoic|Paleoproterozoic',[538.8,1000,1600,2500]);
+ageSequence('Neoarchean|Mesoarchean|Paleoarchean|Eoarchean',[2500,2800,3200,3600,4031]);
+ageSequence('Lopingian|Guadalupian|Cisuralian',[251.902,259.857,274.4,298.9]);
+ageSequence('Pennsylvanian|Mississippian',[298.9,323.4,358.86]);
+ageSequence('Pridoli|Ludlow|Wenlock|Llandovery',[419.62,422.7,426.7,432.9,443.1]);
+ageSequence('Furongian|Miaolingian|Cambrian Series 2|Terreneuvian',[486.85,497,506.5,521,538.8]);
+ageUnit('Precambrian',538.8,4567);
+ageSeries('Jurassic','Late|Middle|Early',[143.1,161.5,174.7,201.4]);
+ageSeries('Cretaceous','Late|Early',[66,100.5,143.1]);
+ageSeries('Triassic','Late|Middle|Early',[201.4,237,247,251.902]);
+ageSeries('Devonian','Late|Middle|Early',[358.86,382.31,393.47,419.62]);
+ageSeries('Ordovician','Late|Middle|Early',[443.1,458.2,471.3,486.85]);
+ageSeries('Permian','Late|Middle|Early',[251.902,259.857,274.4,298.9]);
+ageSeries('Carboniferous','Late|Early',[298.9,323.4,358.86]);
+ageSeries('Miocene','Late|Middle|Early',[5.333,11.63,15.98,23.04]);
+ageSeries('Pliocene','Late|Early',[2.58,3.6,5.333]);
+ageSeries('Pleistocene','Late|Middle|Early',[.0117,.129,.774,2.58]);
+ageSeries('Holocene','Late|Middle|Early',[0,.0042,.0082,.0117]);
+function geologicalAge(value){
+ const norm=s=>s.toLowerCase().trim().replace(/\s+/g,' ').replace(/palaeo/g,'paleo').replace(/palaeocene/g,'paleocene').replace(/palaeogene/g,'paleogene').replace(/archaean/g,'archean').replace(/vis[ée]an/g,'visean');
+ const t=norm(String(value||''));if(!t)return '';
+ let r=geologicalAges[t];
+ // A parent and its stage can be entered together, e.g. Jurassic (Oxfordian).
+ if(!r){const parts=t.split(/\s*[,;()]\s*/).filter(Boolean);if(parts.length>1&&parts.every(p=>geologicalAges[p])){const ranges=parts.map(p=>geologicalAges[p]);const lo=Math.max(...ranges.map(a=>a[0])),hi=Math.min(...ranges.map(a=>a[1]));if(lo<hi)r=[lo,hi];}}
+ // Explicit named range: Early–Middle Jurassic, Oxfordian–Kimmeridgian, etc.
+ if(!r){const m=t.match(/^(.+?)\s*(?:[–—]|\s+to\s+|\s*-\s*)\s*(.+)$/);if(m){let a=m[1],b=m[2];if(/^(early|middle|late|lower|upper)$/.test(a)&&/^(early|middle|late|lower|upper) (.+)$/.test(b))a+=' '+b.split(' ').slice(1).join(' ');const x=geologicalAges[a],y=geologicalAges[b];if(x&&y)r=[Math.min(x[0],y[0]),Math.max(x[1],y[1])];}}
+ return r?`${r[0]}–${r[1]} million years ago (approx.)`:'Unknown — geological period not recognised';
+}
+
+function showInfo(){const root=$('info');root.replaceChildren();const a=photos[current]?.areas[selected],d=effective[current]?.[selected];if(!a){root.textContent='Tap a fossil to display its information. Pinch to zoom; swipe to browse.';return}const h=document.createElement('h2');h.textContent=d.specimen||'Specimen information';root.append(h);for(const [k,label] of fields){if(!d[k])continue;const p=document.createElement('p');const b=document.createElement('strong');b.textContent=label+': ';p.append(b,document.createTextNode(d[k]));if(!(k==='text'?a.text:a.details?.[k])?.trim()){const s=document.createElement('small');s.textContent=' (inherited)';p.append(s)}root.append(p);if(k==='period'){const age=document.createElement('p'),label=document.createElement('strong');label.textContent='Geological age: ';age.append(label,document.createTextNode(geologicalAge(d.period)));root.append(age)}}if(root.children.length===1){const p=document.createElement('p');p.textContent='No information entered.';root.append(p)}}
 function select(i){selected=i;render();showInfo()}
 function showSpecimen(i){select(i);if(i<0){$('tapFeedback').textContent='No annotation at this point. Try another area or tap Specimens.';return;}const root=$('specimenContent');root.replaceChildren(...Array.from($('info').childNodes,n=>n.cloneNode(true)));$('tapFeedback').textContent=`Selected annotation ${i+1} of ${photos[current].areas.length}.`;const dlg=$('specimenDialog');if(!dlg.open)dlg.showModal();}
 $('closeSpecimen').onclick=()=>$('specimenDialog').close();$('closeAreas').onclick=()=>$('areaDialog').close();$('areas').onclick=()=>{const root=$('areaList');root.replaceChildren();const arr=photos[current]?.areas||[];if(!arr.length)root.textContent='No annotations in this photograph.';arr.forEach((a,i)=>{const d=effective[current][i],b=document.createElement('button');b.textContent=`${i+1}. ${d.specimen||'Group / unnamed specimen'}${[d.location,d.region,d.country,d.period].filter(Boolean).length?' — '+[d.location,d.region,d.country,d.period].filter(Boolean).join(' · '):''}`;b.onclick=()=>{$('areaDialog').close();showSpecimen(i)};root.append(b)});$('areaDialog').showModal();};
