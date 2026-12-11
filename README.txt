@@ -1,3 +1,7 @@
+FCE Mobile v1.7 — Ask ChatGPT
+
+After adding evidence, wait until the combined PNG is ready. Tap Ask ChatGPT to copy the PNG and attempt to open ChatGPT with the generated prompt. If the browser blocks opening, tap Continue to ChatGPT with prompt. Verify the prompt is present, paste the image and submit. The URL prompt is not a guaranteed ChatGPT interface; if absent, return to FCE and use Copy prompt, paste it in ChatGPT, then return to FCE and Copy image. Copying text replaces the image clipboard. Save combined image and individual exports remain available. No desktop update needed (v0.12). Physical device testing pending.
+
 FCE v1.6 — AI identification round trip
 
 Select AI identification, tap areas across photos, finish selection. Add photos or video frames per specimen. Save evidence sheet or individual images. Copy prompt, open ChatGPT, paste and attach saved images. Sessions are temporary and do not modify collection.
